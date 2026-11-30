@@ -21,7 +21,7 @@ import json
 import argparse
 import random
 
-# Version: 3.2.20261130
+# Version: 3.2.20261118
 # for ssh remote calls this module uses paramiko
 #from paramiko import SSHClient
 import paramiko
@@ -31,7 +31,7 @@ class SaphanasrTest:
     """
     class to check SAP HANA cluster during tests
     """
-    version = "3.2.20261130"
+    version = "3.2.20261118"
 
     def message(self, msg, **kwargs):
         """
@@ -221,6 +221,7 @@ class SaphanasrTest:
                         'spn': { 'type': 'cluster', 'ha_dr': 'HA', 'node': 'pHost', 'action_type': 'cluster_node', 'param1': 'standby'},
                         'opn': { 'type': 'cluster', 'ha_dr': 'HA', 'node': 'pHost', 'action_type': 'cluster_node', 'param1': 'online'},
                         'cleanup': { 'type': 'cluster', 'ha_dr': 'HA', 'connection': 'remote', 'action_type': 'cluster_resource', 'param1': 'cleanup', 'param2': '@@mst_resource@@'},
+                        'cleanup_all': { 'type': 'cluster', 'ha_dr': 'HA', 'connection': 'remote', 'action_type': 'cluster_resource', 'param1': 'cleanup', 'param2': ' '},
                         'kill_secn_node': { 'type': 'cluster', 'ha_dr': 'HA', 'node': 'sHost', 'action_type': 'kill_node'},
                         'kill_secn_worker_node': { 'type': 'cluster', 'ha_dr': 'HA', 'node': 'sWorker', 'action_type': 'kill_node'},
                         'kill_secn_worker2_node': { 'type': 'cluster', 'ha_dr': 'HA', 'node': 'sWorker2', 'action_type': 'kill_node'},
@@ -325,7 +326,7 @@ class SaphanasrTest:
         in kargs you may specify additional date harvest workers (sct_dhw_xxx)
         """
         connect_host = kargs.get('connect_hosts', None)
-        dhw_set = kargs.get('dhw_set', ["/usr/bin/sct_dhw_ip_up"])
+        dhw_set = kargs.get('dhw_set', ["/usr/bin/sct_dhw_ip_up", "/usr/bin/sct_dhw_ip_fail_count_0"])
         read_json = self.config.get('jsonInSimulate', None)
         #cmd = [ './helpSAPHanaSR-showAttr', '--format=script'  ]
         cmd = "/usr/bin/SAPHanaSR-showAttr --format=tester --select=all"
