@@ -21,7 +21,7 @@ import json
 import argparse
 import random
 
-# Version: 3.2.20261118
+# Version: 3.2.20261130
 # for ssh remote calls this module uses paramiko
 #from paramiko import SSHClient
 import paramiko
@@ -31,7 +31,7 @@ class SaphanasrTest:
     """
     class to check SAP HANA cluster during tests
     """
-    version = "3.2.20261118"
+    version = "3.2.20261130"
 
     def message(self, msg, **kwargs):
         """
@@ -322,8 +322,10 @@ class SaphanasrTest:
         """
         method to read SAPHanaSR-showAttr cluster attributes and create a nested dictionary
         structure representing the data
+        in kargs you may specify additional date harvest workers (sct_dhw_xxx)
         """
         connect_host = kargs.get('connect_hosts', None)
+        dhw_set = kargs.get('dhw_set', ["/usr/bin/sct_dhw_ip_up"])
         read_json = self.config.get('jsonInSimulate', None)
         #cmd = [ './helpSAPHanaSR-showAttr', '--format=script'  ]
         cmd = "/usr/bin/SAPHanaSR-showAttr --format=tester --select=all"
@@ -373,6 +375,14 @@ class SaphanasrTest:
                     break
             self.message(f"STATUS: FAILED to get data from {remote_node}")
             switched_remote = True
+        for dhw in dhw_set:
+            local_dhw = subprocess.run(dhw.split(), capture_output=True, check=False)
+            if local_dhw.returncode != 20000:
+                if switched_remote:
+                    self.message("STATUS: get data from localhost")
+                    switched_remote = False
+                sr_out_dhw = local_dhw.stdout.decode()
+                sr_out = sr_out + '\n' + sr_out_dhw
         for line in sr_out.splitlines():
             # match and split: <area>/<object>/<key-value>
             match_obj = re.search("(.*)/(.*)/(.*)", line)
