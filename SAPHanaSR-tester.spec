@@ -20,7 +20,7 @@ License:        GPL-2.0
 Group:          Productivity/Clustering/HA
 AutoReqProv:    on
 Summary:        Test suite for SAPHanaSR clusters
-Version:        3.2.3
+Version:        3.2.4
 Release:        0
 Url:            https://www.suse.com/c/fail-safe-operation-of-sap-hana-suse-extends-its-high-availability-solution/
 
@@ -95,7 +95,7 @@ ls test/json
 cp -a test/json %{buildroot}/usr/share/%{name}
 cp -a test/www %{buildroot}/usr/share/%{name}
 install -m 0644 test/samples/* %{buildroot}/usr/share/%{name}/samples
-install -m 0644 crm_cfg/angi-ScaleUp/[0-9]*_* %{buildroot}/usr/share/%{name}/samples/crm_cfg/angi-ScaleUp
+install -m 0644 samples/crm_cfg/angi-ScaleUp/* %{buildroot}/usr/share/%{name}/samples/crm_cfg/angi-ScaleUp
 
 # simulate files
 install -m 0644 test/simulate/prop* %{buildroot}/usr/share/%{name}/simulate
