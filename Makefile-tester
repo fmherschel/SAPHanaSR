@@ -6,10 +6,11 @@
 FILE_LIST = LICENSE \
 		README.md \
         crm_cfg \
-        man-tester \
-        man-tester-client \
+		man-tester \
+		man-tester-client \
+		samples \
 		test \
-        tools \
+		tools \
 
 PKG = SAPHanaSR-tester
 SPECFILE = ${PKG}.spec
