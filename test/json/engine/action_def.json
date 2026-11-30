@@ -48,6 +48,7 @@
         "spn": { "type": "cluster", "ha_dr": "HA", "node": "pHost", "action_type": "cluster_node", "param1": "standby"},
         "opn": { "type": "cluster", "ha_dr": "HA", "node": "pHost", "action_type": "cluster_node", "param1": "online"},
         "cleanup": { "type": "cluster", "ha_dr": "HA", "connection": "remote", "action_type": "cluster_resource", "param1": "cleanup", "param2": "@@mst_resource@@"},
+        "cleanup_all": { "type": "cluster", "ha_dr": "HA", "connection": "remote", "action_type": "cluster_resource", "param1": "cleanup", "param2": " "},
         "kill_secn_node": { "type": "cluster", "ha_dr": "HA", "node": "sHost", "action_type": "kill_node"},
         "kill_secn_worker_node": { "type": "cluster", "ha_dr": "HA", "node": "sWorker", "action_type": "kill_node"},
         "kill_secn_worker2_node": { "type": "cluster", "ha_dr": "HA", "node": "sWorker2", "action_type": "kill_node"},
