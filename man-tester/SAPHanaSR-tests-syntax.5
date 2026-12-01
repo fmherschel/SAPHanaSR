@@ -344,7 +344,10 @@ bmt
 block manual takeover
 .TP
 cleanup
-cleanup Linux cluster resource failure
+cleanup Linux cluster SAPHana(Controller) multi-state resource failure
+.TP
+cleanup_all
+cleanup any Linux cluster resource failure
 .TP
 kill_prim_node
 kill primary node (scale-out: primary master node)
@@ -431,7 +434,7 @@ SAPHanaSR-tests-angi-ScaleOut(7) and SAPHanaSR-tests-description(7).
 .PP
 \fB*\fP Test system properties
 .PP
-This properties are decribing the test system. The properties are separated from
+This properties are describing the test system. The properties are separated from
 the test cases, because they need to be adapted for each system. The values are
 static during test run and common for all test on one system.
 The test cases on the other hand are mostly similar for all test systems.
@@ -478,7 +481,7 @@ all tests for the given scenario.
 .PP
 \fB*\fP Basic test for sane and idle SAPHanaSR-angi scale-up cluster.
 .PP
-This test is for SAPHanaSR-angi scale-up performance-optimised, both variants.
+This test is for SAPHanaSR-angi scale-up perfoqrmance-optimised, both variants.
 It does nothing. It just checks if Linux cluster and HANA are fine, then it
 waits 240 seconds and checks again. The status for healthy nodes (e.g. pHostUp)
 and sites are inherited from defaults, see example above.
