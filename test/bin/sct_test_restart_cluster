@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_restart_cluster - restart cluster, start SAP HANA instances while cluster is down
 #

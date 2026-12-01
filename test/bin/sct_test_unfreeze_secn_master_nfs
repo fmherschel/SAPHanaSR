@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_unfreeze_secn_master_nfs - unfreeze nfs on secondary master
 #

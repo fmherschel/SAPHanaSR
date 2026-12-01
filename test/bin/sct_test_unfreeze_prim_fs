@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_unfreeze_prim_fs - unfreeze fs in primary side
 #

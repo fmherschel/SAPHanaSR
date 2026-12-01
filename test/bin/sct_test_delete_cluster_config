@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_delete_cluster_config  - delete the complete cluster config (CIB)
 #

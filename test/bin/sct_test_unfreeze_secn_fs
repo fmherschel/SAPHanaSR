@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_unfreeze_secn_fs - unfreeze fs on secondary side
 #

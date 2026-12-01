@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_online_prim_site_nodes - set cluster online on all nodes of primary site
 #

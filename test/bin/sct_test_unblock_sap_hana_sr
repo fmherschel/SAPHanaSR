@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_unblock_sap_hana_sr - un-block ports for SAP HANA SR in multi-db installation (4xx01 - 4xx03)
 #

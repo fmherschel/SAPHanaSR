@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_kill_secn_worker_xscontrl - kill xscontroller on secondary worker node
 #

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_unfreeze_prim_worker_nfs - unfreeze nfs on primary worker
 #

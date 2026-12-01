@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_free_log_area  - with resource in maintenace: exchange primary/secondary
 #
