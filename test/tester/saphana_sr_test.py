@@ -188,7 +188,7 @@ class SaphanasrTest:
             for r_key in replace:
                 orig_line = repl_line
                 repl_val = replace.get(r_key,"")
-                if r_key and repl_val:
+                if r_key and repl_val is not None:
                     repl_line = orig_line.replace(r_key, repl_val)
                 if orig_line != repl_line:
                     still_resolve = True
