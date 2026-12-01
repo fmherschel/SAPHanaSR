@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_maintenance_cluster_hana_running - restart cluster with SAP HANA resource in maintenance
 #

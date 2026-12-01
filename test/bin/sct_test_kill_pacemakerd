@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_kill_pacemakerd - kill pacemakerd on primary, secondary third or fourth node
 #

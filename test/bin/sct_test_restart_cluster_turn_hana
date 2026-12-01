@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_restart_cluster_turn_hana - variant for NON XSA standalone worker
 #

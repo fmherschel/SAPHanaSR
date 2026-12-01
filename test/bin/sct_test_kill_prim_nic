@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_kill_prim_nic - kill primary HANA network interface
 #

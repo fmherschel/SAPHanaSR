@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_list_params - only list given cmd line params (test for the engine)
 #

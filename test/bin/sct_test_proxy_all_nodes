@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_proxy_all_nodes - run a ssh command on all nodes to check proxy user functionality
 #

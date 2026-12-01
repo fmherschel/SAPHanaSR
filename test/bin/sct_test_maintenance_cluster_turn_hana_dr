@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_maintenance_cluster_turn_hana_dr - with resource in maintenace: exchange third/fourth
 #

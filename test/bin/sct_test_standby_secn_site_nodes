@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_standby_secn_site_nodes - set cluster standby on all nodes of secondary site
 #

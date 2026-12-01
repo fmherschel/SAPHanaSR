@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_block_secn_site_network - block all network on secondary site nodes
 #

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_cleanup_cib - clean up failures, constraints, maintenance, etc.
 #

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_freeze_prim_worker_nfs - freeze nfs on primary worker
 #

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_kill_pacemkr-ctrld - kill pacemaker-controld
 #

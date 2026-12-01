@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # sct_test_kill_secn_worker_xsexecagnt - kill xsexecagent on secondary worker node
 #
