@@ -53,7 +53,11 @@ if [[ $TOPO == "ScaleOut" ]]; then
     sctl_run_stonithadm "$node01" "--cleanup --history $currSecnWorker"
     sctl_run_cs_wf_idle "$node01" "-s 5"
 fi
-# TODO ... stonith-enabled=true
+
+# set stonith-enabled=true
+# TODO sle16: fencing-enabled 
+sctl_run_crm "$node01" "configure load update - < <(echo 'property cib-bootstrap-options: stonith-enabled=true')"
+sctl_run_cs_wf_idle "$node01" "-s 5"
 
 # set nodes online (out of standby)
 sctl_run_crm "$node01" "node $currPrim online" 
