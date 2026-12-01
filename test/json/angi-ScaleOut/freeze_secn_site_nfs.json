@@ -70,8 +70,7 @@
             "pHost": "pHostUp",
             "pWorker": "pWorkerUp",
             "sHost": [
-                "clone_state ~ (DEMOTED|UNDEFINED)",
-                "score == 100"
+                "clone_state ~ (DEMOTED|UNDEFINED)"
             ],
             "sSite": [
                 "lpt ~ (10|30)",
