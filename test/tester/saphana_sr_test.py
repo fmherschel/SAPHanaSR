@@ -1006,6 +1006,7 @@ class SaphanasrTest:
         ino = self.test_data['instNo']
         pHost = self.topolo.get('pHost', None)
         mst_resource = self.test_data.get('mstResource','')
+        ip_resource = self.test_data.get('ipResource','')
 
         action_type_name = the_action.get('action_type', {})
         the_action_type = self.action_types.get(action_type_name)
@@ -1026,7 +1027,8 @@ class SaphanasrTest:
                     '@@actParamAll@@': act_param_all,
                     '@@cmd@@': cmd,
                     '@@INO@@': ino,
-                    '@@mst_resource@@': mst_resource,
+                    '@@mstResource@@': mst_resource,
+                    '@@ipResource@@': ip_resource,
                     '@@node@@': node,
                     '@@param1@@': param1,
                     '@@param2@@': param2,
