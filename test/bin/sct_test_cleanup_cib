@@ -22,7 +22,8 @@ fi
 echo "==== Cleaning up CIB ===="
 
 # clear SBD devices
-# TODO cs_clear_sbd_devices --all
+# TODO check for diskbased SBD
+# sctl_run_cs_make_sbd "$node01" "--clear"
 
 # start cluster
 sctl_run_crm "$node01" "cluster start --all"
