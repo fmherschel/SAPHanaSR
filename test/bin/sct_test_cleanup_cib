@@ -14,7 +14,7 @@ TOPO=${1:-"ScaleUp"}
 
 currPrim=$(sctl_get_curr_prim "$node01")
 currSecn=$(sctl_get_curr_secn "$node01")
-if [ $TOPO == "ScaleOut" ]; then
+if [[ $TOPO == "ScaleOut" ]]; then
     currPrimWorker=$(sctl_get_curr_prim_worker "$node01")
     currSecnWorker=$(sctl_get_curr_secn_worker "$node01")
 fi
@@ -37,7 +37,7 @@ sctl_run_stonithadm "$node01" "--unfence $currPrim"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_stonithadm "$node01" "--cleanup --history $currPrim"
 sctl_run_cs_wf_idle "$node01" "-s 5"
-if [ $TOPO == "ScaleOut" ]; then
+if [[ $TOPO == "ScaleOut" ]]; then
     sctl_run_stonithadm "$node01" "--unfence $currPrimWorker"
     sctl_run_cs_wf_idle "$node01" "-s 5"
     sctl_run_stonithadm "$node01" "--cleanup --history $currPrimWorker"
@@ -74,7 +74,10 @@ sctl_run_crm "$node01" "resource clear $clnResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource clear $mstResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
-# TODO clear IPaddr2
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource clear $ipResource"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
 
 # cleanup resources (remove fail-count)
 sctl_run_crm "$node01" "resource cleanup $clnResource"
@@ -83,6 +86,10 @@ sctl_run_crm "$node01" "resource cleanup $mstResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource cleanup"
 sctl_run_cs_wf_idle "$node01" "-s 5"
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource cleanup $ipResource"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
 
 # remove cluster maintenance
 sctl_run_crm "$node01" "maintenance off"
@@ -93,30 +100,48 @@ sctl_run_crm "$node01" "resource refresh $clnResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource refresh $mstResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource refresh $ipResource"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
 # TODO refresh SAPHanaFilesystem
-# TODO refresh IPaddr2
 
-# remove resource unmanage and maintenance
+# remove resource unmanage
 sctl_run_crm "$node01" "resource manage $clnResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource manage $mstResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource manage $ipResource"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
+# TODO remove unmanage SAPHanaFilesystem
+
+# resource maintenance off
 sctl_run_crm "$node01" "resource maintenance $clnResource off"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource maintenance $mstResource off"
 sctl_run_cs_wf_idle "$node01" "-s 5"
-# TODO unmanage SAPHanaFilesystem
-# TODO unamage IPaddr2
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource maintenance $ipResource off"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
+# TODO maintenance SAPHanaFilesystem off
 
 # start resources
 sctl_run_crm "$node01" "resource start $clnResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
 sctl_run_crm "$node01" "resource start $mstResource"
 sctl_run_cs_wf_idle "$node01" "-s 5"
+if [[ -n "$ipResource" ]]; then
+    sctl_run_crm "$node01" "resource start $ipResource"
+    sctl_run_cs_wf_idle "$node01" "-s 5"
+fi
 # TODO start SAPHanaFilesystem
-# TODO start IPaddr2
 
 # show cluster status
 sctl_run_crm "$node01" "status"
-# TODO crm_mon -1r ... SAPHanaSR-showAttr ... cs_clusterstate -i 
+# TODO SAPHanaSR-showStatus 
+
+echo "==== CIB cleaned up ===="
 #
