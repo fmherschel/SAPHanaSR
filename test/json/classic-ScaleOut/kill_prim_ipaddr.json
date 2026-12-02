@@ -40,7 +40,7 @@
             "next": "END",
             "loop": 90,
             "wait": 2,
-            "post": "cleanup",
+            "post": "cleanup @@ipResource@@",
             "global": "sync_state_sok",
             "pSite": "pSiteUp",
             "sSite": "sSiteUp",

@@ -39,7 +39,7 @@
             "next": "END",
             "loop": 150,
             "wait": 2,
-            "post": "cleanup",
+            "post": "cleanup @@ipResource@@",
             "pSite": "pSiteUp",
             "sSite": "sSiteUp",
             "pHost": "pHostUp",

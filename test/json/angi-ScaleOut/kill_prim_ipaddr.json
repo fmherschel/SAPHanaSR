@@ -46,7 +46,6 @@
             "loop": 90,
             "wait": 2,
             "post": "cleanup @@ipResource@@",
-            "comment-alternative-post": "cleanup",
             "pSite": "pSiteUp",
             "sSite": "sSiteUp",
             "pHost": "pHostUp",
