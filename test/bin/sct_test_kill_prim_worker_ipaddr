@@ -16,11 +16,10 @@ source .test_properties
 currPrimWorker=$(sctl_get_curr_prim_worker "$node01")
 
 echo "==== Kill primary HANA worker XSA IP address on $currPrimWorker ===="
-# TODO could property ipAddr be used? or get all data by one call
-IP=$( sctl_run_crm "$currPrimWorker" "configure show" |\
+# TODO use property ipXSAres?
+IP=$( sctl_run_crm "$currPrimWorker" "configure show type:primitive" |\
     grep -A4 primitive.*IPaddr2 | grep params.ip= | awk -F'=' '{print $2}' |\
     awk '{print $1}' )
-
 #
 # ip  -br a s secondary
 # eth0             UP             192.168.1.54/24
