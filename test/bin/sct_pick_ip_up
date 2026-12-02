@@ -29,5 +29,5 @@ for node in $all_nodes; do
     else
         value="false"
     fi
-    echo "Host/$node/dhw_ip_up=\"$value\""
+    echo "Host/$node/pick_ip_up=\"$value\""
 done

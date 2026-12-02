@@ -231,10 +231,10 @@ class SaphanasrTest:
         """
         method to read SAPHanaSR-showAttr cluster attributes and create a nested dictionary
         structure representing the data
-        in kargs you may specify additional date harvest workers (sct_dhw_xxx)
+        in kargs you may specify additional date harvest workers (sct_pick_xxx)
         """
         connect_host = kargs.get('connect_hosts', None)
-        dhw_set = kargs.get('dhw_set', ["/usr/bin/sct_dhw_ip_up", "/usr/bin/sct_dhw_ip_fail_count_0"])
+        pick_set = kargs.get('pick_set', ["/usr/bin/sct_pick_ip_up", "/usr/bin/sct_pick_ip_fail_count_0"])
         read_json = self.config.get('jsonInSimulate', None)
         #cmd = [ './helpSAPHanaSR-showAttr', '--format=script'  ]
         cmd = "/usr/bin/SAPHanaSR-showAttr --format=tester --select=all"
@@ -284,14 +284,14 @@ class SaphanasrTest:
                     break
             self.message(f"STATUS: FAILED to get data from {remote_node}")
             switched_remote = True
-        for dhw in dhw_set:
-            local_dhw = subprocess.run(dhw.split(), capture_output=True, check=False)
-            if local_dhw.returncode != 20000:
+        for pick in pick_set:
+            local_pick = subprocess.run(pick.split(), capture_output=True, check=False)
+            if local_pick.returncode != 20000:
                 if switched_remote:
                     self.message("STATUS: get data from localhost")
                     switched_remote = False
-                sr_out_dhw = local_dhw.stdout.decode()
-                sr_out = sr_out + '\n' + sr_out_dhw
+                sr_out_pick = local_pick.stdout.decode()
+                sr_out = sr_out + '\n' + sr_out_pick
         for line in sr_out.splitlines():
             # match and split: <area>/<object>/<key-value>
             match_obj = re.search("(.*)/(.*)/(.*)", line)

@@ -21,7 +21,7 @@ if [[ -n "$failcount_value" ]]; then
 else
     value='"0"'
 fi
-echo "Host/$pHost/dhw_ip_failcount=$value"
+echo "Host/$pHost/pick_ip_failcount=$value"
 
 
 
@@ -50,5 +50,5 @@ rc_nodes=()
 #    else
 #        value="false"
 #    fi
-#    echo "Host/$node/dhw_ip_up=\"$value\""
+#    echo "Host/$node/pick_ip_up=\"$value\""
 #done
