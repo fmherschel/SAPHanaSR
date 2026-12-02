@@ -78,7 +78,6 @@
             "loop": 240,
             "wait": 2,
             "post": "cleanup",
-            "remark": "pXXX and sCCC to be the same as at test begin",
             "pSite": "pSiteUp",
             "sSite": "sSiteUp",
             "pHost": "pHostUp",
