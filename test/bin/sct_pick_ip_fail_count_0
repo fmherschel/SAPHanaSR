@@ -1,4 +1,12 @@
 #!/usr/bin/bash
+#
+# sct_pick_ip_fail_count_0  - 
+#
+# (c) 2026 SUSE LLC
+# Author: F.Herschel, L.Pinne.
+# GNU General Public License v2. No warranty.
+# http://www.gnu.org/licenses/gpl.html
+#
 
 source .test_properties
 
