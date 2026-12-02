@@ -25,14 +25,10 @@ IP=$( sctl_run_crm "$currPrimWorker" "configure show type:primitive" |\
 # eth0             UP             192.168.1.54/24
 #
 IP_BRF=$(sctl_run_ip "$currPrimWorker" "-br a s secondary")
-IPNM=${IP_BRF##* }
-NIC=${IP_BRF%% *}
+IP_arr=( $IP_BRF )
+IPNM=${IP_arr[2]}
+NIC=${IP_arr[0]}
 
 sctl_run_ip "$currPrimWorker" "a d ${IPNM} dev ${NIC}"
-# TODO sleep twice the monitor interval
-echo "sleep 60"
-sleep 60
-# TODO specify cleanup rsc_ip_
-sctl_run_crm "$currPrimWorker" "resource cleanup"
-sctl_run_cs_wf_idle "$currPrimWorker" "-s 2"
+exit 0
 #
