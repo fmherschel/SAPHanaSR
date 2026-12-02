@@ -1,0 +1,26 @@
+{
+    "opMode": "logreplay",
+    "srMode": "sync",
+    "purpose": [
+        "angi",
+        "ScaleUp",
+        "HAregion",
+        "defaults"
+    ],
+    "checkPtr": {
+        "globalUp": [
+            "topology == ScaleUp"
+        ],
+        "asHostUp": [
+            "pick_ip_up == true",
+            "pick_ascs_up == true",
+            "pick_ers_up == false"
+        ],
+        "erHostUp": [
+            "pick_ip_up == false",
+            "pick_ascs_up == false",
+            "pick_ers_up == true"
+        ]
+        
+    }
+}
