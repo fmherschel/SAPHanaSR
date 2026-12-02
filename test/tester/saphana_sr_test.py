@@ -236,8 +236,7 @@ class SaphanasrTest:
         connect_host = kargs.get('connect_hosts', None)
         pick_set = kargs.get('pick_set', ["/usr/bin/sct_pick_ip_up", "/usr/bin/sct_pick_ip_fail_count_0"])
         read_json = self.config.get('jsonInSimulate', None)
-        #cmd = [ './helpSAPHanaSR-showAttr', '--format=script'  ]
-        cmd = "/usr/bin/SAPHanaSR-showAttr --format=tester --select=all"
+        cmd = f"/usr/bin/SAPHanaSR-showAttr --format=tester --select=all; /usr/bin/sct_pick_some --picks {" ".join(pick_set)}"
         if read_json:
             cmd = f"{cmd} --read_json {read_json}"
         if self.config['use_sudo']:
@@ -284,14 +283,6 @@ class SaphanasrTest:
                     break
             self.message(f"STATUS: FAILED to get data from {remote_node}")
             switched_remote = True
-        for pick in pick_set:
-            local_pick = subprocess.run(pick.split(), capture_output=True, check=False)
-            if local_pick.returncode != 20000:
-                if switched_remote:
-                    self.message("STATUS: get data from localhost")
-                    switched_remote = False
-                sr_out_pick = local_pick.stdout.decode()
-                sr_out = sr_out + '\n' + sr_out_pick
         for line in sr_out.splitlines():
             # match and split: <area>/<object>/<key-value>
             match_obj = re.search("(.*)/(.*)/(.*)", line)
