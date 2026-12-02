@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 #
 # SAPHanaSR-hookHelper
 #
@@ -6,8 +6,8 @@
 # GNU General Public License (GPL)
 # http://www.gnu.org/licenses/gpl.html
 #
-# Helper script for HA/DR hooks
-# currently implemented use case are 'checkTakeover' and 'fenceMe'
+# Helper script for HA/DR hooks and alert agents
+#
 
 # For now we only check the maintenance mode of the multi-state ressource (as descibed in the official supported maintenance procedure described in man page SAPHanaSR_maitenance_examples(7) - EXAMPLES: * Perform an SAP HANA take-over by using SAP tools.
 
