@@ -28,19 +28,11 @@
             "next": "step30",
             "loop": 90,
             "wait": 2,
-            "pSite": [
-                "srHook == PRIM"
-            ],
+            "pSite": "pSiteUp",
             "sSite": [
                 "srHook == SFAIL"
             ],
-            "pHost": [
-                "lpa_@@sid@@_lpt > 1000000000",
-                "clone_state == PROMOTED",
-                "roles == 4:P:master1:master:worker:master",
-                "sync_state == PRIM",
-                "score == 150"
-            ],
+            "pHost": "pHostUp",
             "sHost": [
                 "lpa_@@sid@@_lpt ~ (10|30)",
                 "clone_state == DEMOTED",
@@ -55,19 +47,11 @@
             "next": "final40",
             "loop": 120,
             "wait": 2,
-            "pSite": [
-                "srHook == PRIM"
-            ],
+            "pSite": "pSiteUp",
             "sSite": [
                 "srHook ~ (SFAIL|SWAIT)"
             ],
-            "pHost": [
-                "lpa_@@sid@@_lpt > 1000000000",
-                "clone_state == PROMOTED",
-                "roles == 4:P:master1:master:worker:master",
-                "sync_state == PRIM",
-                "score == 150"
-            ],
+            "pHost": "pHostUp",
             "sHost": [
                 "lpa_@@sid@@_lpt == 10",
                 "clone_state ~ (UNDEFINED|DEMOTED)",
@@ -80,7 +64,7 @@
             "step": "final40",
             "name": "end recover",
             "next": "END",
-            "loop": 120,
+            "loop": 180,
             "wait": 2,
             "post": "cleanup",
             "pSite": "pSiteUp",

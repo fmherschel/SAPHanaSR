@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 #
-# sct_test_stop_prim_inst - stop secondary master instance
+# sct_test_stop_secn_inst - stop secondary master instance
 #
 # (c) 2025-2026 SUSE LLC
 # Author: F.Herschel, L.Pinne.
