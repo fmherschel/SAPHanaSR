@@ -1,5 +1,5 @@
 { 
-    "test": "start_hana_resource.json",
+    "test": "start_hana_resource",
     "name": "stop hana multi state resource and restart it - check for WAITING4DRSRC",
     "purpose": [
         "angi",
