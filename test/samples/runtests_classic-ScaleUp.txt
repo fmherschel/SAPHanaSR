@@ -9,6 +9,7 @@ LOGFILE="runtests.log"
 SECNCAS="kill_secn_inst kill_secn_indexserver kill_secn_nameserver
 kill_secn_pacemakerd kill_secn_pacemkr-attrd kill_secn_pacemkr-based kill_secn_pacemkr-ctrld
 kill_secn_node
+stop_secn_inst
 standby_secn_node
 maintenance_secn_crmreport maintenance_secn_supportconfig"
 #
