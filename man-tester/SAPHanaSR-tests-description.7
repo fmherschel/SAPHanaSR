@@ -1310,16 +1310,17 @@ Cluster stays online.
 SR SFAIL and finally SOK. No takeover. No fencing.
 .br
 Comment: Sub-optimal admin procedure.
+.RE
 .PP
-\fBstop_hana_instance\fP 
+\fBstop_prim_inst\fP 
 .RS 2
-Descr: Stop HANA instance at primary site.
+Descr: Stop HANA master instance at primary site.
 .br
-Topology: ScaleUp, ScaleOut.
+Topology: ScaleUp.
 .br
 Prereq: Cluster and HANA are up and running, all good.
 .br
-Test: sapcontrol -nr <nr> -function StopSystem
+Test: HDB stop
 .br
 Expect: Cluster stays online.
 HANA primary (master) stopped and finally started as secondary.
@@ -1327,6 +1328,25 @@ HANA secondary becomes finally primary.
 SR SFAIL and finally SOK. One takeover. No fencing.
 .br
 Comment: Admin mistake.
+.RE
+.PP
+\fBstop_secn_inst\fP 
+.RS 2
+Descr: Stop HANA master instance at secondary site.
+.br
+Topology: ScaleUp.
+.br
+Prereq: Cluster and HANA are up and running, all good.
+.br
+Test: HDB stop
+.br
+Expect: Cluster stays online.
+HANA secondary (master) stopped and finally restarted.
+HANA primary stays online.
+SR SFAIL and finally SOK. No takeover. No fencing.
+.br
+Comment: Admin mistake.
+.RE
 .PP
 .\"
 .SH EXAMPLES
