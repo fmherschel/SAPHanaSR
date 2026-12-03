@@ -1,6 +1,6 @@
 {
     "test": "freeze_short_secn_fs",
-    "name": "freeze sap hana fs on secondary node - short time",
+    "name": "freeze hana fs on secondary node - short time",
     "purpose": [
         "angi",
         "ScaleUp",

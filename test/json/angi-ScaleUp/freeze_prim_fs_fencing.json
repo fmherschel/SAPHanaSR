@@ -1,9 +1,10 @@
 {
     "test": "freeze_prim_fs_fencing",
-    "name": "freeze sap hana fs on primary node",
+    "name": "freeze hana fs on primary node with fencing",
     "purpose": [
         "angi",
         "ScaleUp",
+        "progressive",
         "primary",
         "storage",
         "freeze",

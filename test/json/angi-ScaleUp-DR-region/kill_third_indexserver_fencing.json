@@ -2,9 +2,10 @@
     "test": "kill_third_indexserver_fencing",
     "name": "Kill third indexserver with susChSrv  fencing",
     "purpose": [
-        "angi",
         "todo",
+        "angi",
         "ScaleUp",
+        "progressive",
         "DRregion",
         "third",
         "kill",

@@ -1,9 +1,10 @@
 {
     "test": "freeze_prim_site_nfs",
-    "name": "freeze nfs on primary site",
+    "name": "freeze nfs on primary site with fencing alert agent",
     "purpose": [
         "angi",
         "ScaleOut",
+        "progressive",
         "primary",
         "freeze",
         "site",
