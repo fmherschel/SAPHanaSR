@@ -42,7 +42,17 @@
             "wait": 2,
             "pSite": "pSiteUp",
             "pHost": "pHostUp",
-            "comment": "add sSite and sHost here"
+            "sSite": [
+                "lpt == 10",
+                "lss ~ (1|2)",
+                "srHook ~ (SFAIL|SWAIT)",
+                "srPoll ~ (SFAIL|SOK)"
+            ],
+            "sHost": [
+                "clone_state ~ (UNDEFINED|DEMOTED)",
+                "roles ~ (master1::worker:|master1:master:worker:master)",
+                "score ~ (-INFINITY|0|-1)"
+            ]
         },
         {
             "step": "final40",
