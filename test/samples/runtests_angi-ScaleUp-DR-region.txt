@@ -13,9 +13,9 @@ kill_fourth_inst.json
 kill_fourth_nameserver.json
 kill_fourth_node.json
 kill_fourth_pacemakerd.json
-kill_fourth_pacemkr-attrd_fencing.json
-kill_fourth_pacemkr-based_fencing.json
-kill_fourth_pacemkr-ctrld_fencing.json
+kill_fourth_pacemkr-attrd.json
+kill_fourth_pacemkr-based.json
+kill_fourth_pacemkr-ctrld.json
 kill_fourth_xsengine.json
 maintenance_fourth_crmreport.json
 maintenance_fourth_supportconfig.json
@@ -29,9 +29,9 @@ kill_third_inst.json
 kill_third_nameserver.json
 kill_third_node.json
 kill_third_pacemakerd.json
-kill_third_pacemkr-attrd_fencing.json
-kill_third_pacemkr-based_fencing.json
-kill_third_pacemkr-ctrld_fencing.json
+kill_third_pacemkr-attrd.json
+kill_third_pacemkr-based.json
+kill_third_pacemkr-ctrld.json
 kill_third_xsengine.json
 maintenance_third_crmreport.json
 maintenance_third_supportconfig.json
