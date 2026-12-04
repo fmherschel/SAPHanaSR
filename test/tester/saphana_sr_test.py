@@ -236,7 +236,10 @@ class SaphanasrTest:
         connect_host = kargs.get('connect_hosts', None)
         pick_set = kargs.get('pick_set', ["/usr/bin/sct_pick_ip_up", "/usr/bin/sct_pick_ip_fail_count_0"])
         read_json = self.config.get('jsonInSimulate', None)
-        cmd = f"/usr/bin/SAPHanaSR-showAttr --format=tester --select=all; /usr/bin/sct_pick_some --picks {" ".join(pick_set)}"
+        ip_resource = self.test_data.get('ipResource','')
+        cmd_sr = "/usr/bin/SAPHanaSR-showAttr --format=tester --select=all"
+        cmd_pick = f"/usr/bin/sct_pick_some --ipResource={ip_resource} --picks {" ".join(pick_set)}"
+        cmd = f"{cmd_sr}; {cmd_pick}"
         if read_json:
             cmd = f"{cmd} --read_json {read_json}"
         if self.config['use_sudo']:
