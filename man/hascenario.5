@@ -29,14 +29,12 @@ SCENARIO_\fIN\fR="\fIMAIN\fR,\fITAG\fR,[ \fITAG\fR [...] ]"
 .br
 #
 .br
-CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIPLATFORM\fR"
+CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fiNETWORK\fR,\fIPLATFORM\fR"
 .br
 #
 .PP
 .RS 2
-MAIN = [ hana | ensa | content | cmcz | db2 | drbd | storage | misc ]
-.br
-PLATFORM = [ metal | kvm | vmware | powervm | azure | ec2 | gcp | ... ]
+MAIN = [ hana | ensa | conser | cmcz | db2 | drbd | storage | misc ]
 .RE
 .PP
 .PP
@@ -67,6 +65,8 @@ hana, angi, scale-out, xsa, prog
 ensa, [ ensa1 | ensa2 ], [ simple-mount | filesystem [,disk] ][,multi-sid]
 .PP
 \fB*\fR SAP CONTENT server scenario
+.PP
+conser, [ file | db ]
 .PP
 \fB*\fR SAP Convergent Mediation ControlZone scenario
 .PP
