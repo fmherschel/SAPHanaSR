@@ -15,8 +15,8 @@ The file /etc/sysconfig/hascenario should contain a structured description
 of the HA scenario deployed on the Linux cluster.
 .\" TODO rational
 .\"
-.\" TODO should /etc/sysconfig/hacluster be part of ClusterTools2?
-.\" TODO should /usr/share/$RPM/samples/hacluster be part of SAPHanaSR... sapstartsrv-...?
+.\" TODO should /etc/sysconfig/hascenario and hascenario.5 be part of ClusterTools2?
+.\" TODO should /usr/share/$RPM/samples/hacluster be part of SAPHanaSR..., sapstartsrv-..., sap-convergent-...?
 .\"
 .PP
 .SH SYNTAX
@@ -29,14 +29,16 @@ SCENARIO_\fIN\fR="\fIMAIN\fR,\fITAG\fR,[ \fITAG\fR [...] ]"
 .br
 #
 .br
-CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fiNETWORK\fR,\fIPLATFORM\fR"
+CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\fR"
 .br
 #
 .PP
-.RS 2
-MAIN = [ hana | ensa | conser | cmcz | db2 | drbd | storage | misc ]
-.RE
+\fB*\fR Main HA scenarios
+.\" TODO some text
 .PP
+.RS 2 
+MAIN = [ hana | ensa | conser | cmcz | db2 | drbd | simple | misc | ... ]
+.RE
 .PP
 \fB*\fR SAP HANA database system replication scenarios
 .PP
@@ -64,7 +66,7 @@ hana, angi, scale-out, xsa, prog
 .PP
 ensa, [ ensa1 | ensa2 ], [ simple-mount | filesystem [,disk] ][,multi-sid]
 .PP
-\fB*\fR SAP CONTENT server scenario
+\fB*\fR SAP content server scenario
 .PP
 conser, [ file | db ]
 .PP
