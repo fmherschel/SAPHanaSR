@@ -1,0 +1,10 @@
+# /etc/sysconfig/hascenario - HA scenario description
+#
+## Path: High Availability/Scenario
+## Type: string
+## Default: ""
+#
+SCENARIO_0="hana,angi,scale-up,perf-opt,prog"
+#
+CLUSTER="node-2,sbd-3,knet-1,kvm"
+#

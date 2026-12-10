@@ -1,0 +1,10 @@
+# /etc/sysconfig/hascenario - HA scenario description
+#
+## Path: High Availability/Scenario
+## Type: string
+## Default: ""
+#
+SCENARIO_0="hana,angi,scale-out,prog"
+#
+CLUSTER="majority-maker,sbd-3,corosync-1,kvm"
+#
