@@ -47,8 +47,8 @@ meta-data:
 #
 .RE
 .PP
-One line with keyword SCENARIO_0 (or just SCENARIO) describes the scenario at
-hand:
+Then, one line with keyword SCENARIO_0 (or just SCENARIO) describes the scenario
+at hand:
 .PP
 .RS 2
 #
@@ -63,7 +63,7 @@ Known scenarios and their details are shown later in this section.
 If one more scenario is implemented on the cluster, a line with keyword SCENARIO_1
 describes that second one.
 .PP
-Finally one line with keyword CLUSTER describes the basic cluster:
+Finally, one line with keyword CLUSTER describes the basic cluster:
 .PP
 .RS 2
 #
@@ -78,13 +78,17 @@ Details for the basic cluster description are given at the end of this section.
 \fB2. Syntax Details\fR
 .PP
 \fB*\fR Main HA scenarios
-.\" TODO some text
+.PP
+The main cluster scenario is named as first attribute in the SCENARIO line.
 .PP
 .RS 2 
 MAIN : [ hana | ensa | conser | cmcz | db2 | drbd | simple | misc | ... ]
 .RE
 .PP
 \fB*\fR SAP HANA database system replication scenarios
+.PP
+Details for HANA system replication scenarios, configuration variants and other
+variations can be described as follows:
 .PP
 .RS 2 
 hana, classic, scale-up, perf-opt [,multi-sid [,read-enabled] ][,cons] 
@@ -109,7 +113,12 @@ hana, angi, scale-out, cons, auto-failover [,read-enabled] ]
 hana, angi, scale-out, xsa, prog
 .RE
 .PP
+Please refer to manual page SAPHanaSR-angi-scenrios(7) for supported scenarios
+and variants.
+.PP
 \fB*\fR SAP ENSA central services scenarios
+.PP
+Central services scenarios can be described like:
 .PP
 .RS 2
 ensa, [ ensa1 | ensa2 ], [ simple-mount | filesystem [,disk] ][,multi-sid]
@@ -142,7 +151,7 @@ drbd, ...
 \fB*\fR Simple-stack scenarios
 .PP
 .RS 2
-simple, disk, [ raid1 | asm ], [ db2 | oracle | ase | maxdb | pgsql | ascs | pas | ... ]
+simple, disk, [ raid1 | asm ], [ db2 | oracle | ase | maxdb | pgsql ],  [ ascs | pas | ... ]
 .br
 simple, nfs, [ ascs | pas | ... ]
 .RE
@@ -154,6 +163,10 @@ misc, ...
 .RE
 .PP
 \fB*\fR Basic cluster setup
+.PP
+The basic cluster setup can be either a two-node cluster or an odd-number-node
+cluster. A valid fencing mechanism is needed in any case.
+The attributes can be listed in any order in the CLUSTER line.
 .PP
 .RS 2
 node-2, [ sbd-1 | sbd-2 | sbd-3 | redfish | ... ],\fINETWORK\fR,\fIPLATFORM\fR
@@ -255,7 +268,7 @@ SCENARIO_0="hana,angi,scale-out,read-enabled,prog"
 .br
 #
 .br
-CLUSTER="majority-maker,sbd-3,corosync-2,kvm"
+CLUSTER="majority-maker,sbd-3,corosync-2,metal"
 .br
 #
 .RE
