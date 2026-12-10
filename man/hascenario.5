@@ -1,12 +1,10 @@
 .\" Version: 1.2
 .\"
-.TH hascenario 5 "4 Nov 2026" "" "ClusterTools2"
+.TH hascenario 5 "10 Dec 2026" "" "ClusterTools2"
 .\"
 .SH NAME
 .\"
-hascenario \- HA scenario description.
-.PP
-.B - DRAFT -
+hascenario \- HA scenario description. \fB- DRAFT -\fR 
 .PP
 .\"
 .SH DESCRIPTION
@@ -115,7 +113,7 @@ hana, angi, scale-out, cons, auto-failover [,read-enabled] ]
 hana, angi, scale-out, xsa, prog
 .RE
 .PP
-Please refer to manual page SAPHanaSR-angi-scenrios(7) for supported scenarios
+Please refer to manual page SAPHanaSR-angi-scenarios(7) for supported scenarios
 and variants.
 .PP
 \fB*\fR SAP ENSA central services scenarios
@@ -250,7 +248,7 @@ CLUSTER="node-2,fence_gcp,corosync-1,gcp"
 \fB*\fR Example for HANA scale-out system replication.
 .PP
 SLES-for-SAP 15, SAPHanaSR-angi, scale-out, performance-optimised, progressive, 
-no multi-sid, read-enabled.
+no host auto-failover, read-enabled. Basically an ERP-style system.
 The basic cluster is adapted to an on-premise platform.
 .PP
 .RS 2
