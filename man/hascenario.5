@@ -28,6 +28,8 @@ automation what to install on certain nodes.
 .PP
 .SH SYNTAX
 .\"
+\fB1. Syntax Overview\fR
+.PP
 The HA scenario description file follows sysconfig file syntax for header and
 meta-data:
 .PP
@@ -41,13 +43,11 @@ meta-data:
 ## Type:        string
 .br
 ## Default:     ""
-.br
-#
 .RE
 .PP
-One line with keyword SCENARIO_0 describes the scenario at hand:
+One line with keyword SCENARIO_0 (or just SCENARIO) describes the scenario at
+hand:
 .PP
-.\" TODO SCENARIO_<n>= or HANA|ENSA|CONSER|CMCZ|DB2|DRBD|SIMPLE|MISC|...= ?
 .RS 2
 #
 .br
@@ -56,9 +56,10 @@ SCENARIO_\fIN\fR="\fIMAIN\fR,\fITAG\fR,[ \fITAG\fR [...] ]"
 #
 .RE
 .PP
+The first listed attribute names the main scenario.
+Known scenarios and their details are shown later in this section.
 If one more scenario is implemented on the cluster, a line with keyword SCENARIO_1
 describes that second one.
-Known scenarios and their details are shown later in this section.
 .PP
 Finally one line with keyword CLUSTER describes the basic cluster:
 .PP
@@ -71,6 +72,8 @@ CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\f
 .RE
 .PP
 Details for the basic cluster description are given at the end of this section. 
+.PP
+\fB2. Syntax Details\fR
 .PP
 \fB*\fR Main HA scenarios
 .\" TODO some text
@@ -194,6 +197,37 @@ CLUSTER="node-2,sbd-3,knet-2,kvm"
 #
 .RE
 .PP
+\fB*\fR Example for HANA SR and ENSA2 central services in one cluster.
+.PP
+SLES-for-SAP 15, SAPHanaSR, scale-up, performance-optimised, conservative, 
+no multi-sid, no read-enabled. In addition ENSA2 simple-mount, no multi-sid.
+.PP
+.RS 2
+# /etc/sysconfig/hascenario - HA scenario description
+.br
+#
+.br
+## Path:        High Availability/Scenario
+.br
+## Type:        string
+.br
+## Default:     ""
+.br
+#
+.br
+SCENARIO_0="hana,classic,scale-up,perf-opt,cons"
+.br
+#
+.br
+SCENARIO_1="ensa,ensa2,simple-mount,nfs"
+.br
+#
+.br
+CLUSTER="node-2,sbd-3,corosync-2,kvm"
+.br
+#
+.RE
+.PP
 \fB*\fR Example hascenario file for simple-stack SLE12.
 .PP
 All-in-one simple-stack as in SAP HA on SLE12 enablement workshops.
@@ -213,7 +247,7 @@ host-based mirror (Raid1, LVM2, Filesystem, IPaddr2, SAPInstance).
 .br
 #
 .br
-SCENARIO_0="simple,disk,raid1,lvm2,maxdb,ascs,pas"
+SCENARIO="simple,disk,raid1,lvm2,maxdb,ascs,pas"
 .br
 #
 .br
