@@ -14,8 +14,13 @@ hascenario \- HA scenario description.
 The file /etc/sysconfig/hascenario should contain a structured description
 of the HA scenario deployed on the Linux cluster.
 .PP
-This file could be created during installation, f.e. by deployment automation.
-.\" TODO rational
+This file might tell human administrators and automation tools what to check
+and what to expect. 
+It could be created during installation, f.e. by deployment automation.
+If the cluster setup changes, the file needs to be adapted.
+.PP
+The file could be used the other way round as well. It might tell deployment
+automation what to install on certain nodes.
 .\"
 .\" TODO should /etc/sysconfig/hascenario and hascenario.5 be part of ClusterTools2?
 .\" TODO should /usr/share/$RPM/samples/hacluster be part of SAPHanaSR..., sapstartsrv-..., sap-convergent-...?
@@ -23,7 +28,25 @@ This file could be created during installation, f.e. by deployment automation.
 .PP
 .SH SYNTAX
 .\"
-.\" TODO follow sysconfig syntax
+The HA scenario description file follows sysconfig file syntax for header and
+meta-data:
+.PP
+.RS 2
+# /etc/sysconfig/hascenario - HA scenario description
+.br
+#
+.br
+## Path:        High Availability/Scenario
+.br
+## Type:        string
+.br
+## Default:     ""
+.br
+#
+.RE
+.PP
+One line with keyword SCENARIO_0 describes the scenario at hand:
+.PP
 .\" TODO SCENARIO_<n>= or HANA|ENSA|CONSER|CMCZ|DB2|DRBD|SIMPLE|MISC|...= ?
 .RS 2
 #
@@ -31,11 +54,23 @@ This file could be created during installation, f.e. by deployment automation.
 SCENARIO_\fIN\fR="\fIMAIN\fR,\fITAG\fR,[ \fITAG\fR [...] ]"
 .br
 #
+.RE
+.PP
+If one more scenario is implemented on the cluster, a line with keyword SCENARIO_1
+describes that second one.
+Known scenarios and their details are shown later in this section.
+.PP
+Finally one line with keyword CLUSTER describes the basic cluster:
+.PP
+.RS 2
+#
 .br
 CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\fR"
 .br
 #
 .RE
+.PP
+Details for the basic cluster description are given at the end of this section. 
 .PP
 \fB*\fR Main HA scenarios
 .\" TODO some text
