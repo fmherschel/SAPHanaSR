@@ -43,6 +43,8 @@ meta-data:
 ## Type:        string
 .br
 ## Default:     ""
+.br
+#
 .RE
 .PP
 One line with keyword SCENARIO_0 (or just SCENARIO) describes the scenario at
@@ -154,13 +156,13 @@ misc, ...
 \fB*\fR Basic cluster setup
 .PP
 .RS 2
-cluster, node-2, [ sbd-1 | sbd-2 | sbd-3 | redfish | ... ],\fINETWORK\fR,\fIPLATFORM\fR
+node-2, [ sbd-1 | sbd-2 | sbd-3 | redfish | ... ],\fINETWORK\fR,\fIPLATFORM\fR
 .br
-cluster, [ node-3 | majority-maker | qdevice ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\fR
+[ node-3 | majority-maker | qdevice ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\fR
 .RE
 .PP
 .RS 2
-FENCING : [ sbd-1 | sbd-2 | sbd-3 | sbd-diskless | redfish | ... ]
+FENCING : [ sbd-1 | sbd-2 | sbd-3 | sbd-diskless | redfish | fence_azure | fence_gce | fence_aws | ... ]
 .br
 NETWORK : [ corosync-1 | corosync-2 | knet-1 | knet-2 | knet-3 ]
 .br
@@ -173,7 +175,8 @@ PLATFORM : [ metal | kvm | vmware | powervm | nutanix | hyperv | azure | ec2 | g
 \fB*\fR Example hascenario file for HANA system replication.
 .PP
 SLES-for-SAP 16, SAPHanaSR-angi, scale-up, performance-optimised, progressive, 
-no multi-sid, no read-enabled.
+no multi-sid, no read-enabled. The basic cluster is adapted to a public cloud
+platform.
 .PP
 .RS 2
 # /etc/sysconfig/hascenario - HA scenario description
@@ -192,7 +195,7 @@ SCENARIO_0="hana,angi,scale-up,perf-opt,prog"
 .br
 #
 .br
-CLUSTER="node-2,sbd-3,knet-2,kvm"
+CLUSTER="node-2,fence_azure,knet-1,azure"
 .br
 #
 .RE
@@ -201,6 +204,7 @@ CLUSTER="node-2,sbd-3,knet-2,kvm"
 .PP
 SLES-for-SAP 15, SAPHanaSR, scale-up, performance-optimised, conservative, 
 no multi-sid, no read-enabled. In addition ENSA2 simple-mount, no multi-sid.
+The basic cluster is adapted to a public cloud platform.
 .PP
 .RS 2
 # /etc/sysconfig/hascenario - HA scenario description
@@ -223,7 +227,35 @@ SCENARIO_1="ensa,ensa2,simple-mount,nfs"
 .br
 #
 .br
-CLUSTER="node-2,sbd-3,corosync-2,kvm"
+CLUSTER="node-2,fence_gcp,corosync-1,gcp"
+.br
+#
+.RE
+.PP
+\fB*\fR Example for HANA scale-out system replication.
+.PP
+SLES-for-SAP 15, SAPHanaSR-angi, scale-out, performance-optimised, progressive, 
+no multi-sid, read-enabled.
+The basic cluster is adapted to an on-premise platform.
+.PP
+.RS 2
+# /etc/sysconfig/hascenario - HA scenario description
+.br
+#
+.br
+## Path:        High Availability/Scenario
+.br
+## Type:        string
+.br
+## Default:     ""
+.br
+#
+.br
+SCENARIO_0="hana,angi,scale-out,read-enabled,prog"
+.br
+#
+.br
+CLUSTER="majority-maker,sbd-3,corosync-2,kvm"
 .br
 #
 .RE
@@ -233,6 +265,7 @@ CLUSTER="node-2,sbd-3,corosync-2,kvm"
 All-in-one simple-stack as in SAP HA on SLE12 enablement workshops.
 MaxDB and NetWeaver active-passive cluster on simple-stack storage with
 host-based mirror (Raid1, LVM2, Filesystem, IPaddr2, SAPInstance). 
+The basic cluster is adapted to an on-premise platform.
 .PP
 .RS 2
 # /etc/sysconfig/hascenario - HA scenario description
@@ -263,6 +296,9 @@ the HA scenario description file
 .PP
 .\"
 .SH BUGS
+.\"
+This description is incomplete and work in progress.
+.br
 In case of any problem, please use your favourite SAP support process to open a
 request for the component BC-OP-LNX-SUSE.
 .\" TODO Please report feedback and suggestions to feedback@suse.com.
