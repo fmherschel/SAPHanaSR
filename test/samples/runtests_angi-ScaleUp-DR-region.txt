@@ -7,44 +7,44 @@ ASTROOT=/usr/share/SAPHanaSR-tester/json/angi-ScaleUp-DR-region
 LOGFILE="runtests.log"
 #
 SECNCAS="
-block_fourth_node_network.json
-kill_fourth_indexserver_fencing.json
-kill_fourth_inst.json
-kill_fourth_nameserver.json
-kill_fourth_node.json
-kill_fourth_pacemakerd.json
-kill_fourth_pacemkr-attrd.json
-kill_fourth_pacemkr-based.json
-kill_fourth_pacemkr-ctrld.json
-kill_fourth_xsengine.json
-maintenance_fourth_crmreport.json
-maintenance_fourth_supportconfig.json
-standby_fourth_node.json
+block_fourth_node_network
+kill_fourth_indexserver_fencing
+kill_fourth_inst
+kill_fourth_nameserver
+kill_fourth_node
+kill_fourth_pacemakerd
+kill_fourth_pacemkr-attrd
+kill_fourth_pacemkr-based
+kill_fourth_pacemkr-ctrld
+kill_fourth_xsengine
+maintenance_fourth_crmreport
+maintenance_fourth_supportconfig
+reboot_fourth_node
+standby_fourth_node
 "
 #
 PRIMCAS="
-block_third_node_network.json
-kill_third_indexserver_fencing.json
-kill_third_inst.json
-kill_third_nameserver.json
-kill_third_node.json
-kill_third_pacemakerd.json
-kill_third_pacemkr-attrd.json
-kill_third_pacemkr-based.json
-kill_third_pacemkr-ctrld.json
-kill_third_xsengine.json
-maintenance_third_crmreport.json
-maintenance_third_supportconfig.json
-standby_third_node.json
+block_third_node_network
+kill_third_indexserver_fencing
+kill_third_inst
+kill_third_nameserver
+kill_third_node
+kill_third_pacemakerd
+kill_third_pacemkr-attrd
+kill_third_pacemkr-based
+kill_third_pacemkr-ctrld
+kill_third_xsengine
+maintenance_third_crmreport
+maintenance_third_supportconfig
+standby_third_node
 "
 #
 BOTHCAS="
 nop
-maintenance_cluster_hana_running.json
+maintenance_cluster_hana_running
 "
-# TODO maintenance_cluster_turn_hana.json
-# TODO maintenance_with_standby_nodes.json
-# "
+# TODO maintenance_cluster_turn_hana
+# TODO maintenance_with_standby_nodes
 #
 # TODO TCASES="flup $SECNCAS free_log_area $PRIMCAS free_log_area $BOTHCAS free_log_area"
 TCASES="flup $SECNCAS $PRIMCAS $BOTHCAS"

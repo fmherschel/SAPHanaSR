@@ -775,6 +775,27 @@ Comment: Sub-optimal admin procedure, challenge for susHanaSR.py.
 .\" Comment: Infrastructure failure, main cluster case.
 .\" .RE
 .\" .PP
+.PP
+\fBreboot_fourth_node\fP
+.RS 2
+Descr: Reboot fourth node.
+.br
+Topology: ScaleUp.
+.br
+Prereq: Cluster and HANA are up and running, all good.
+.br
+.\" TODO
+Test: systemctl reboot
+.br
+Expect: Fourth node reboots without being fenced (pacemaker drop-in file).
+Fourth HANA stopped and finally restarted.
+Third HANA stays online.
+SR SFAIL and finally SOK.
+No takeover. No fencing.
+.br
+Comment: Sub-optimal admin procedure.
+.RE
+.PP
 \fBstandby_fourth_node\fP
 .RS 2
 Descr: Set fourth node standby and online again.
