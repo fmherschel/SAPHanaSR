@@ -9,6 +9,7 @@
         "node",
         "maintenance"
     ],
+    "connect": "pHost",
     "start": "prereq10",
     "steps": [
         {
