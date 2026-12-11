@@ -45,6 +45,9 @@ meta-data:
 #
 .RE
 .PP
+The meta-data is optional. It is used by the YaST2 sysconfig editor up to
+SLES-for-SAP 15.
+.PP
 Then, one line with keyword SCENARIO_0 (or just SCENARIO) describes the scenario
 at hand:
 .PP
@@ -192,14 +195,6 @@ no multi-sid, no read-enabled. The cluster is adapted to a public cloud platform
 .PP
 .RS 2
 # /etc/sysconfig/hascenario - HA scenario description
-.br
-#
-.br
-## Path:        High Availability/Scenario
-.br
-## Type:        string
-.br
-## Default:     ""
 .br
 #
 .br
