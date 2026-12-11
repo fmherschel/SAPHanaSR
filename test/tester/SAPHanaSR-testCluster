@@ -268,7 +268,7 @@ while test01.run['count'] <= test01.config['repeat']:
             match_obj = re.search("kill_(prim|secn)_", post)
             if match_obj:
                 filter_for = match_obj.group(1)
-                test01.message(f"INFO: filter {filter_for} nodes (in the future)")
+                test01.message(f"INFO: filter {filter_for} nodes")
                 if filter_for == "prim":
                     connect_host = l_top.get('sHost')
                 elif filter_for == "secn":
