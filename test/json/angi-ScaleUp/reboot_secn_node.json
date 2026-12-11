@@ -29,6 +29,7 @@
             "next": "step30",
             "loop": 180,
             "wait": 2,
+            "comment": "check for not unclean",
             "pSite": "pSiteUp",
             "pHost": "pHostUp",
             "sSite": "sSiteDown",

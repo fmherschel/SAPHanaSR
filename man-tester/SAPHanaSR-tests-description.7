@@ -1082,7 +1082,7 @@ Prereq: Cluster and HANA are up and running, all good.
 .\" TODO
 Test: systemctl reboot
 .br
-Expect: Secondary node reboots.
+Expect: Secondary node reboots without being fenced (pacemaker drop-in file).
 HANA secondary stopped and finally restarted.
 HANA primary stays online.
 SR SFAIL and finally SOK.
