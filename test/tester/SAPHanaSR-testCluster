@@ -13,7 +13,7 @@
  Copyright:    (c) 2023-2026 SUSE LLC
 """
 
-# Version: 3.2.20261102
+# Version: 3.2.20261212
 # pylint: disable=unused-import
 import time
 import re
@@ -243,6 +243,7 @@ while test01.run['count'] <= test01.config['repeat']:
     if test01.read_test_file() != 0:
         sys.exit (1)
 
+
     #
     # check for 'conenct' tag
     #
@@ -253,6 +254,27 @@ while test01.run['count'] <= test01.config['repeat']:
     else:
         connect_host = None
         test01.message("INFO: Connect host type is not defined. Use auto select mode")
+
+        # TODO: filter remote_nodes by nodes which will most likely fences
+        #       e.g. kill_secn_xxx -> avoid any secondary nodes to be the first remote node
+        # 1. get alli/first post actions/action
+        # 2. for all kill_XXX_xxx filter XXX-nodes out of 'remote_nodes' result to 'resulting_remote_nodes'
+        # 3. If any nodes left in 'resulting_remote_nodes' take first as main remote_node
+
+        test_steps = test01.test_data.get("steps", [])
+        posts = [step["post"] for step in test_steps if "post" in step]
+        #test01.message(f"TEMP posts: {posts}")
+        for post in posts:
+            match_obj = re.search("kill_(prim|secn)_", post)
+            if match_obj:
+                filter_for = match_obj.group(1)
+                test01.message(f"INFO: filter {filter_for} nodes (in the future)")
+                if filter_for == "prim":
+                    connect_host = l_top.get('sHost')
+                elif filter_for == "secn":
+                    connect_host = l_top.get('pHost')
+        if connect_host:
+            test01.message(f"INFO: connect_host is now {connect_host}")
 
     #
     # adding mst / promotable resource to the topology dictionary
@@ -301,6 +323,7 @@ while test01.run['count'] <= test01.config['repeat']:
                 test01.result.update({'loops': test01.step_loops})
         except Exception:
             test01.result.update({'loops': "step_loops missing"})
+        # TODO: add jsonOut also for interrupted tests
     test01.end_time = time.time()
     test01.result.update({'runtime': int(test01.end_time - test01.start_time)})
     msg_templ = "TEST: {} testNr={} testRc={} {} successfully {} ######"
