@@ -10,6 +10,7 @@
         "fencing",
         "takeover"
     ],
+    "connect": "sHost",
     "start": "prereq10",
     "steps": [
         {

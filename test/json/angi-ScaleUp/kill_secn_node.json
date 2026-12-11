@@ -8,6 +8,7 @@
         "secondary",
         "node"
     ],
+    "connect": "pHost",
     "start": "prereq10",
     "steps": [
         {
