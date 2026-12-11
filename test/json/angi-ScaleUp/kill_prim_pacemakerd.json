@@ -9,6 +9,7 @@
         "cluster"
     ],
     "todo": "please correct this file",
+    "connect": "sHost",
     "start": "prereq10",
     "steps": [
         {
