@@ -10,6 +10,7 @@
         "node",
         "maintenance"
     ],
+    "connect": "tHost",
     "start": "prereq10",
     "steps": [
         {
