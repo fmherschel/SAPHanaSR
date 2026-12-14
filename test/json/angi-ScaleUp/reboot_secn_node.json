@@ -34,7 +34,17 @@
             "pSite": "pSiteUp",
             "pHost": "pHostUp",
             "sSite": "sSiteDown",
-            "sHost": "xHostOut"
+            "sHost": "xHostOut",
+            "fatalCondition": {
+                "comment": "rebooting node must never be down/member",
+                "next": "end",
+                "fatal01": {
+                    "sHost": [
+                        "join == down",
+                        "expected == member"
+                    ]
+                }
+            }
         },
         {
             "step": "step30",
