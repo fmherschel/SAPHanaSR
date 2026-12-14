@@ -39,8 +39,8 @@
                 "next": "end",
                 "fatal01": {
                     "sHost": [
-                        "join == down",
-                        "expected == member"
+                        "join == member",
+                        "expected == down"
                     ]
                 }
             }
