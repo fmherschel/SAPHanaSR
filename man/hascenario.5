@@ -64,7 +64,7 @@ Known scenarios and their details are shown later in this section.
 If one more scenario is implemented on the cluster, a line with keyword SCENARIO_1
 describes that second one.
 .PP
-Finally, one line with keyword CLUSTER describes the basic cluster:
+Second, one line with keyword CLUSTER describes the basic cluster:
 .PP
 .RS 2
 #
@@ -75,6 +75,17 @@ CLUSTER="\fITAG\fR,[ \fITAG\fR [...] ],\fIFENCING\fR,\fINETWORK\fR,\fIPLATFORM\f
 .RE
 .PP
 Details for the basic cluster description are given at the end of this section. 
+.PP
+Finally, one line with keyword VERSION describes the version of this file and the
+described cluster.  
+.PP
+.RS 2
+#
+.br
+VERSION="\fIVERSION\fR"
+.br
+#
+.RE
 .PP
 \fB2. Syntax Details\fR
 .PP
@@ -185,6 +196,15 @@ NETWORK : [ corosync-1 | corosync-2 | knet-1 | knet-2 | knet-3 ]
 PLATFORM : [ metal | kvm | vmware | powervm | nutanix | hyperv | azure | ec2 | gcp | ... ]
 .RE
 .PP
+\fB*\fR Version
+.PP
+The version of this hascenario file and the described cluster.
+.\" TODO integer, format?
+.PP
+.RS 2
+VERSION : TODO
+.RE
+.PP
 .\"
 .SH EXAMPLES
 .\"
@@ -203,6 +223,10 @@ SCENARIO_0="hana,angi,scale-up,perf-opt,prog"
 #
 .br
 CLUSTER="node-2,sbd-3,knet-1,azure"
+.br
+#
+.br
+VERSION="2026-11-11"
 .br
 #
 .RE
@@ -237,6 +261,10 @@ SCENARIO_1="ensa,ensa2,simple-mount,nfs"
 CLUSTER="node-2,fence_gcp,corosync-1,gcp"
 .br
 #
+.br
+VERSION="2026-11-11"
+.br
+#
 .RE
 .PP
 \fB*\fR Example for HANA scale-out system replication.
@@ -263,6 +291,10 @@ SCENARIO_0="hana,angi,scale-out,read-enabled,prog"
 #
 .br
 CLUSTER="majority-maker,sbd-3,corosync-2,metal"
+.br
+#
+.br
+VERSION="2026-11-11"
 .br
 #
 .RE
@@ -293,6 +325,10 @@ SCENARIO="simple,disk,raid1,lvm2,maxdb,ascs,pas"
 #
 .br
 CLUSTER="node-2,sbd-1,corosync-2,kvm"
+.br
+#
+.br
+VERSION="2026-11-11"
 .br
 #
 .\"
