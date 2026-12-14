@@ -408,6 +408,12 @@ class HanaStatus():
             host_status_obj = host_status_obj_all[0]
             hostcrmd = host_status_obj.attrib['crmd']
             node_table.update({'crmd': hostcrmd})
+            hostjoin = host_status_obj.attrib['join']
+            node_table.update({'join': hostjoin})
+            hostexpected = host_status_obj.attrib['expected']
+            node_table.update({'expected': hostexpected})
+            hostcrmdebugorigin = host_status_obj.attrib['crm-debug-origin']
+            node_table.update({'crm-debug-origin': hostcrmdebugorigin})
             for nv in host_status_obj.findall("./transient_attributes/instance_attributes/nvpair"):
                 name = nv.attrib['name']
                 value = nv.attrib["value"]
