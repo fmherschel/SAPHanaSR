@@ -8,6 +8,7 @@
         "kill",
         "cluster"
     ],
+    "connect": "pHost",
     "start": "prereq10",
     "steps": [
         {

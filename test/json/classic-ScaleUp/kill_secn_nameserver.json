@@ -9,6 +9,7 @@
         "hana",
         "degraded"
     ],
+    "connect": "pHost",
     "start": "prereq10",
     "steps": [
         {

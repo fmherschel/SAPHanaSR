@@ -8,6 +8,7 @@
         "kill",
         "network"
     ],
+    "connect": "sHost",
     "start": "prereq10",
     "steps": [
         {

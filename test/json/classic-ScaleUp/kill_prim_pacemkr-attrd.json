@@ -9,6 +9,7 @@
         "cluster",
         "fencing"
     ],
+    "connect": "sHost",
     "start": "prereq10",
     "steps": [
         {
