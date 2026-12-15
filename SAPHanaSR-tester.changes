@@ -1,7 +1,79 @@
 -------------------------------------------------------------------
+Fri Dec 11 20:53:23 UTC 2026 - fabian.herschel@suse.com
+
+- update to version 3.4.0 
+  * autocorr connect_host for kill_prim|secn_ post actions to avoid ssh connection loss 
+  * changes file reconstructed
+
+-------------------------------------------------------------------
+Tue Dec 01 13:23:48 UTC 2026 - fabian.herschel@suse.com
+
+- update to version 3.3.0
+  * refect dhw/pick changes
+  * removed hard-coded fallback action dictionary (always use action file)
+  * test script updates
+  * test definition updates (json)
+
+-------------------------------------------------------------------
+Mon Jun 15 15:59:23 UTC 2026 - fabian.herschel@suse.com
+
+- update to version 3.0.0
+  * actions are defined in a dictionary instead of growing if-then-elif construct
+  * actions and action_types are read from file action_def.json
+  * resolver to allow placeholders
+
+-------------------------------------------------------------------
+Mon May 18 08:17:25 UTC 2026 - fabian.herschel@suse.com
+
+- update to version 2.5.0
+  * DR-region scenario
+  * including simulate files
+
+-------------------------------------------------------------------
+Thu Feb 12 20:17:13 UTC 2026 - fabian.herschel@suse.com
+
+- update to version 2.4.0
+  * updated test definitions
+
+-------------------------------------------------------------------
+Thu Dec 18 12:32:53 UTC 2025 - fabian.herschel@suse.com
+
+- update to version 2.2.7
+  * updated and new test scripts
+  * proxy merged
+
+-------------------------------------------------------------------
+Wed Nov 19 14:48:36 UTC 2025 - fabian.herschel@suse.com
+
+- update to version 2.2.2
+  * added XSA scenario
+  * special test version 2.2.2.proxy
+  * branches merged
+
+-------------------------------------------------------------------
 Fri Oct 18 09:36:32 UTC 2024 - abriel@suse.com
 
 - update to version 1.2.14
+  * main branch
+
+-------------------------------------------------------------------
+Wed Jul 17 10:06:37 UTC 2024 - fabian.herschel@suse.com
+
+- update to version 1.3.0
+  * test branch (not main)
+
+-------------------------------------------------------------------
+Wed Jul 10 21:00:54 UTC 2024 - fabian.herschel@suse.com
+
+- update to version 1.2.14
+  * test branch (not main)
+
+-------------------------------------------------------------------
+Mon Mar 04 19:43:35 UTC 2024 - fabian.herschel@suse.com
+
+- update to version 1.2.12
+  * test branch (not main)
+  * added crm_config_angi-ScaleUp sample/template files
 
 -------------------------------------------------------------------
 Mon Nov 13 11:43:23 UTC 2023 - Fabian Herschel <fabian.herschel@suse.com>
